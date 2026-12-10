@@ -31,7 +31,7 @@ export function Section({
   actions?: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-4 py-6">
+    <section aria-labelledby={id} className="flex h-full flex-col gap-4 py-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 id={id} className="t-sm">
           {title}

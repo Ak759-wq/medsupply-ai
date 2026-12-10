@@ -15,7 +15,7 @@ export function OverviewView() {
   const { view, facility, medicine, persona, decisions } = useApp();
   const k = view.kpis;
   const pending = view.transfers.filter((t) => !decisions[t.id]).length;
-  const top = view.insights.slice(0, 5);
+  const top = view.insights.slice(0, 3);
   const scope = persona.role === "district" ? "district" : (facility(persona.facilityId)?.name ?? "facility");
 
   return (
@@ -86,21 +86,29 @@ export function OverviewView() {
 
       <CoreFeatures />
 
-      <div className="grid grid-cols-1 gap-8 desk:grid-cols-[3fr_2fr]">
-        <Section title="Today's decisions" id="decisions">
+      <div className="grid grid-cols-1 items-stretch gap-8 desk:grid-cols-[3fr_2fr]">
+        <Section
+          title="Today's decisions"
+          id="decisions"
+          actions={
+            <Link href="/transfers" className="font-medium text-accent underline underline-offset-4">
+              See all decisions
+            </Link>
+          }
+        >
           {top.length === 0 ? (
             <p>No medicine is predicted to run out in the planning window. 🎉</p>
           ) : (
-            <ol className="flex flex-col gap-4">
+            <ol className="flex flex-1 flex-col gap-4">
               {top.map((ins) => (
-                <li key={ins.id} className="card flex flex-col gap-2 p-4">
+                <li key={ins.id} className="card flex flex-1 flex-col gap-2 p-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <RiskBadge risk={ins.severity} />
                     <span className="t-code text-muted">
                       {medicine(ins.medicineId)?.ven === "V" ? "VITAL" : "ESSENTIAL"}
                     </span>
                   </div>
-                  <h3 className="t-label text-[20px]">{ins.title}</h3>
+                  <h3 className="text-[18px] font-semibold leading-snug">{ins.title}</h3>
                   <ul className="list-disc pl-6 text-base">
                     {ins.why.slice(0, 3).map((w) => (
                       <li key={w}>{w}</li>
@@ -110,15 +118,15 @@ export function OverviewView() {
                     <span className="font-medium">Do:</span> {ins.action}
                   </p>
                   <p className="text-muted">{ins.impact}</p>
-                  <div className="flex flex-wrap gap-4">
+                  <div className="mt-auto flex flex-wrap gap-4">
                     <Link
-                      className="underline underline-offset-4"
+                      className="text-accent underline underline-offset-4"
                       href={`/stockouts?item=${encodeURIComponent(`${ins.facilityId}:${ins.medicineId}`)}`}
                     >
                       See forecast for {medicine(ins.medicineId)?.name} at {facility(ins.facilityId)?.name}
                     </Link>
                     {ins.transferIds.length ? (
-                      <Link className="underline underline-offset-4" href="/transfers">
+                      <Link className="text-accent underline underline-offset-4" href="/transfers">
                         Open transfer proposal
                       </Link>
                     ) : null}
@@ -130,8 +138,8 @@ export function OverviewView() {
         </Section>
         <Section title="AI brief" id="brief">
           <BriefCard />
-          <div className="card p-4 text-base">
-            <p className="t-label">Coming up</p>
+          <div className="card flex flex-1 flex-col p-4 text-base">
+            <h3 className="text-[18px] font-semibold leading-snug">Coming up</h3>
             <ul className="mt-2 flex flex-col gap-1">
               {view.items
                 .filter((i) => i.stockoutDate)
@@ -142,7 +150,7 @@ export function OverviewView() {
                     <span>
                       {medicine(i.medicineId)?.name} · {facility(i.facilityId)?.name}
                     </span>
-                    <span className="t-code whitespace-nowrap">{formatDate(i.stockoutDate!)}</span>
+                    <span className="t-code whitespace-nowrap tabular-nums">{formatDate(i.stockoutDate!)}</span>
                   </li>
                 ))}
             </ul>

@@ -31,20 +31,20 @@ export function AppShell({ children }: { children: ReactNode }) {
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
-      <header className="page-x border-b border-line bg-paper">
-        <div className="flex items-center justify-between gap-4 py-4">
+      <header className="page-x border-b border-line bg-paper desk:px-10">
+        <div className="flex items-center justify-between gap-4 py-3 desk:grid desk:grid-cols-[auto_1fr_auto]">
           <Link
             href="/"
             className="flex shrink-0 items-center gap-2 text-accent no-underline"
             aria-label="MedSupply AI home"
           >
             <Emblem size={36} />
-            <span className="font-[family-name:var(--font-serif)] text-[30px] leading-none text-ink">
+            <span className="whitespace-nowrap text-[20px] font-semibold leading-none tracking-tight text-ink">
               MedSupply AI
             </span>
           </Link>
-          <nav id="primary-nav" aria-label="Primary" className="hidden desk:block">
-            <ul className="flex flex-wrap items-center justify-center gap-1">
+          <nav id="primary-nav" aria-label="Primary" className="hidden min-w-0 desk:block">
+            <ul className="flex flex-nowrap items-center justify-center gap-0">
               {NAV.map((item) => {
                 const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
@@ -52,8 +52,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`inline-flex min-h-12 items-center rounded-full px-3 text-base transition-colors duration-200 ${
-                        active ? "font-medium text-accent" : "text-muted hover:text-ink"
+                      className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2.5 text-base transition-colors duration-200 ${
+                        active ? "font-semibold text-accent" : "text-ink hover:text-accent"
                       }`}
                     >
                       {item.label}
@@ -63,10 +63,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               })}
             </ul>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-2">
             <button
               type="button"
-              className="hidden min-h-12 items-center rounded-xl border border-line bg-white px-5 font-medium text-ink shadow-[0_1px_2px_rgba(22,35,43,0.06)] hover:border-accent tab:inline-flex"
+              className="btn-primary hidden whitespace-nowrap tab:inline-flex"
               aria-haspopup="dialog"
               onClick={() => setAssistantOpen(true)}
             >
@@ -108,8 +108,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         ) : null}
       </header>
 
-      <div className="page-x flex flex-wrap items-end justify-between gap-4 border-b border-line bg-wash py-2 text-base">
-        <p role="status">
+      <div className="page-x flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line bg-wash py-2 text-base desk:px-10">
+        <p role="status" className="min-w-0">
           <span className="font-medium">
             {importedName ? `Imported stock (${importedName})` : dataset.name}
           </span>
@@ -122,7 +122,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           ) : null}
           {whatIf ? (
             <span className="ml-2 inline-flex flex-wrap items-center gap-2">
-              <strong className="text-blue">What-if scenario active</strong>
+              <strong className="text-accent">What-if scenario active</strong>
               <button type="button" className="underline underline-offset-4" onClick={resetScenario}>
                 Reset to baseline
               </button>
@@ -140,7 +140,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="page-x py-10">
           <div className="flex items-center gap-3 text-accent">
             <Emblem size={36} />
-            <span className="font-[family-name:var(--font-serif)] text-[28px] text-ink">MedSupply AI</span>
+            <span className="text-[20px] font-semibold text-ink">MedSupply AI</span>
           </div>
           <p className="mt-4 max-w-[70ch]">
             Prototype for PromptWars × TCU. All facilities, stock and consumption are simulated. Transfers and

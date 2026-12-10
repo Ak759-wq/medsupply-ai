@@ -312,6 +312,29 @@ body {
     overflow-x: auto;
     border-radius: var(--radius-nudge);
   }
+  /* Compact table that fits its card at 390px and 1440px without a horizontal scrollbar. */
+  .table-fit {
+    overflow-x: visible;
+  }
+  .table-compact {
+    table-layout: fixed;
+  }
+  .table-compact thead th {
+    white-space: normal;
+    letter-spacing: 0.02em;
+    padding: 8px 6px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .table-compact td,
+  .table-compact tbody th {
+    padding: 8px 6px;
+    overflow-wrap: anywhere;
+  }
+  .table-compact thead th:first-child,
+  .table-compact tbody th {
+    width: 34%;
+  }
   .table-wrap:focus-visible {
     outline-offset: 0;
   }

@@ -36,8 +36,8 @@ export function ProblemExample() {
         The A/B/C scenario from the problem statement
       </h2>
       <div className="grid grid-cols-1 gap-6 desk:grid-cols-[2fr_3fr]">
-        <div className="table-wrap card" tabIndex={0} role="region" aria-label="Problem example stock table">
-          <table className="table">
+        <div className="table-wrap table-fit card" tabIndex={0} role="region" aria-label="Problem example stock table">
+          <table className="table table-compact">
             <caption className="sr-only">Units on hand per medicine and facility</caption>
             <thead>
               <tr>
@@ -67,17 +67,17 @@ export function ProblemExample() {
         </div>
         <ol className="flex flex-col gap-3 text-base">
           <li className="card p-4">
-            <span className="t-label text-red">Stockout prediction · </span>
+            <span className="mr-2 inline-flex rounded-full bg-red-wash px-2.5 py-0.5 t-label text-red">Critical · Stockout prediction</span>
             Facility A runs out of Medicine X in <strong>{ax?.stockoutDay ?? "—"} days</strong>
             {ax?.stockoutDate ? ` (${formatDate(ax.stockoutDate)})` : ""}.
           </li>
           <li className="card p-4">
-            <span className="t-label text-ochre">Expiry intelligence · </span>
+            <span className="mr-2 inline-flex rounded-full bg-wash px-2.5 py-0.5 t-label text-accent">Expiry intelligence</span>
             Facility B holds {formatInt(bx?.onHand ?? 0)} units of X; {formatInt(bx?.expiryAtRisk ?? 0)} will
             expire before B can use them — that is surplus.
           </li>
           <li className="card p-4">
-            <span className="t-label text-accent">Redistribution · </span>
+            <span className="mr-2 inline-flex rounded-full bg-wash px-2.5 py-0.5 t-label text-accent">Redistribution</span>
             {t ? (
               <>
                 Proposed: move{" "}
