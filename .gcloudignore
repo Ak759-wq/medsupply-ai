@@ -1,0 +1,14 @@
+# Files excluded from `gcloud run deploy --source .` / Cloud Build uploads.
+.gcloudignore
+.git
+.gitignore
+.github/
+node_modules/
+.next/
+coverage/
+test-results/
+playwright-report/
+*.log
+.env
+.env.local
+.env.*.local

@@ -1,0 +1,35 @@
+# Cloud Build: build the container, push to Artifact Registry, deploy to Cloud Run.
+# Usage:
+#   gcloud builds submit --config cloudbuild.yaml \
+#     --substitutions=_REGION=asia-south1,_SERVICE=medsupply-ai,_REPO=medsupply
+# Requires an Artifact Registry Docker repo named $_REPO in $_REGION and (optionally)
+# a Secret Manager secret "gemini-api-key" for the AI layer.
+substitutions:
+  _REGION: asia-south1
+  _SERVICE: medsupply-ai
+  _REPO: medsupply
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID", "."]
+  - name: gcr.io/cloud-builders/docker
+    args: ["push", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID"]
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID
+      - --region=${_REGION}
+      - --platform=managed
+      - --allow-unauthenticated
+      - --port=8080
+      - --memory=512Mi
+      - --cpu=1
+      - --min-instances=0
+      - --max-instances=3
+      - --set-env-vars=GEMINI_MODEL=gemini-2.5-flash-lite
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID
+options:
+  logging: CLOUD_LOGGING_ONLY

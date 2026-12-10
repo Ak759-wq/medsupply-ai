@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - run: npm run build
+      - name: E2E + axe accessibility (no API keys)
+        run: |
+          npx playwright install --with-deps chromium
+          sh scripts/serve.sh 3000
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:3000/api/health && break; sleep 1; done
+          npm run test:e2e

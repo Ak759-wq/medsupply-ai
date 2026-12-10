@@ -1,0 +1,143 @@
+"use client";
+
+import Link from "next/link";
+import { BriefCard } from "@/components/assistant/BriefCard";
+import { useApp } from "@/components/state/AppState";
+import { Kpi } from "@/components/ui/Kpi";
+import { Section } from "@/components/ui/PageHeader";
+import { RiskBadge } from "@/components/ui/Status";
+import { formatDate, formatInr, formatInt } from "@/lib/engine/util";
+
+export function OverviewView() {
+  const { view, facility, medicine, persona, decisions } = useApp();
+  const k = view.kpis;
+  const pending = view.transfers.filter((t) => !decisions[t.id]).length;
+  const top = view.insights.slice(0, 5);
+  const scope = persona.role === "district" ? "district" : (facility(persona.facilityId)?.name ?? "facility");
+
+  return (
+    <>
+      <section aria-labelledby="hero" className="flex flex-col gap-6 pb-8 pt-10 tab:pt-16">
+        <p className="t-title text-blue">
+          Last-mile medicine supply, {persona.role === "district" ? "district view" : "your facility"}
+        </p>
+        <h1 id="hero" className="t-display">
+          Stockouts, <span className="text-blue">before</span> they happen.
+        </h1>
+        <p className="max-w-[62ch] text-lg">
+          MedSupply forecasts every medicine at every facility, predicts the day it runs out, finds stock that
+          will expire unused elsewhere and proposes transfers and orders — each with the reasoning a supply
+          officer can check.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <Link href="/stockouts" className="btn-primary">
+            Review stockout risks
+          </Link>
+          <Link href="/transfers" className="btn-secondary">
+            {pending} transfer{pending === 1 ? "" : "s"} awaiting decision
+          </Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="kpis" className="py-6">
+        <h2 id="kpis" className="sr-only">
+          Key indicators for the {scope}
+        </h2>
+        <dl className="grid grid-cols-1 gap-4 tab:grid-cols-2 desk:grid-cols-4">
+          <Kpi
+            label="Facilities at high/critical risk"
+            value={formatInt(k.facilitiesAtRisk)}
+            tone={k.facilitiesAtRisk ? "red" : "ink"}
+            hint={
+              persona.role === "district"
+                ? `of ${view.items.length ? new Set(view.items.map((i) => i.facilityId)).size : 0} facilities`
+                : "your facility"
+            }
+          />
+          <Kpi
+            label="Stockouts predicted in 7 days"
+            value={formatInt(k.stockouts7d)}
+            tone={k.stockouts7d ? "red" : "ink"}
+            hint={`${k.stockoutsHorizon} within ${view.scenario.horizonDays} days`}
+          />
+          <Kpi
+            label="Units at expiry risk"
+            value={formatInt(k.unitsAtExpiryRisk)}
+            tone="blue"
+            hint={`${formatInr(k.valueAtExpiryRiskInr)} would be wasted`}
+          />
+          <Kpi
+            label="Wastage avoidable"
+            value={formatInr(k.wastageAvoidableInr)}
+            tone="blue"
+            hint="via transfers and warehouse swaps"
+          />
+        </dl>
+      </section>
+
+      <div className="grid grid-cols-1 gap-8 desk:grid-cols-[3fr_2fr]">
+        <Section title="Today's decisions" id="decisions">
+          {top.length === 0 ? (
+            <p>No medicine is predicted to run out in the planning window. 🎉</p>
+          ) : (
+            <ol className="flex flex-col gap-4">
+              {top.map((ins) => (
+                <li key={ins.id} className="card flex flex-col gap-2 p-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <RiskBadge risk={ins.severity} />
+                    <span className="t-code text-muted">
+                      {medicine(ins.medicineId)?.ven === "V" ? "VITAL" : "ESSENTIAL"}
+                    </span>
+                  </div>
+                  <h3 className="t-label text-[20px]">{ins.title}</h3>
+                  <ul className="list-disc pl-6 text-base">
+                    {ins.why.slice(0, 3).map((w) => (
+                      <li key={w}>{w}</li>
+                    ))}
+                  </ul>
+                  <p>
+                    <span className="font-medium">Do:</span> {ins.action}
+                  </p>
+                  <p className="text-muted">{ins.impact}</p>
+                  <div className="flex flex-wrap gap-4">
+                    <Link
+                      className="underline underline-offset-4"
+                      href={`/stockouts?item=${encodeURIComponent(`${ins.facilityId}:${ins.medicineId}`)}`}
+                    >
+                      See forecast for {medicine(ins.medicineId)?.name} at {facility(ins.facilityId)?.name}
+                    </Link>
+                    {ins.transferIds.length ? (
+                      <Link className="underline underline-offset-4" href="/transfers">
+                        Open transfer proposal
+                      </Link>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </Section>
+        <Section title="AI brief" id="brief">
+          <BriefCard />
+          <div className="card p-4 text-base">
+            <p className="t-label">Coming up</p>
+            <ul className="mt-2 flex flex-col gap-1">
+              {view.items
+                .filter((i) => i.stockoutDate)
+                .sort((a, b) => (a.stockoutDay ?? 0) - (b.stockoutDay ?? 0))
+                .slice(0, 6)
+                .map((i) => (
+                  <li key={i.key} className="flex justify-between gap-4">
+                    <span>
+                      {medicine(i.medicineId)?.name} · {facility(i.facilityId)?.name}
+                    </span>
+                    <span className="t-code whitespace-nowrap">{formatDate(i.stockoutDate!)}</span>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </Section>
+      </div>
+    </>
+  );
+}
