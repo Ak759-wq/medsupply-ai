@@ -126,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             orders are proposals for authorised personnel; nothing is dispatched.
           </p>
         </div>
-        <InkLandscape className="-mt-16 opacity-80 tab:-mt-40" />
+        <InkLandscape className="opacity-80" />
       </footer>
 
       {!assistantOpen ? (

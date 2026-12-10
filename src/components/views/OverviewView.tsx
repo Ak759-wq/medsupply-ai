@@ -40,7 +40,7 @@ export function OverviewView() {
             {pending} transfer{pending === 1 ? "" : "s"} awaiting decision
           </Link>
         </div>
-        <div className="-mx-4 -mt-6 tab:-mx-12 tab:-mt-24 desk:-mx-[100px] desk:-mt-44">
+        <div className="-mx-4 mt-4 tab:-mx-12 desk:-mx-[100px]">
           <InkLandscape />
         </div>
       </section>
