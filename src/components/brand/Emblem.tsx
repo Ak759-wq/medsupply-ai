@@ -1,4 +1,4 @@
-/** Heritage Grove line-art emblem: an oval seal framing a sprig of medicinal leaves. */
+/** Line-art emblem: an oval seal framing a sprig of medicinal leaves. */
 export function Emblem({ size = 44, className = "" }: { size?: number; className?: string }) {
   return (
     <svg
@@ -26,18 +26,19 @@ export function Emblem({ size = 44, className = "" }: { size?: number; className
   );
 }
 
-/** Decorative ink-wash landscape (generated for this project). Purely decorative: empty alt, aria-hidden. */
-export function InkLandscape({ className = "" }: { className?: string }) {
+/** Decorative painted forest and waterfall (generated for this project). Purely decorative: empty alt, aria-hidden. */
+export function HeroArt({ className = "" }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/ink-landscape.webp"
+      src="/forest-waterfall.webp"
       alt=""
       aria-hidden="true"
-      width={1216}
-      height={580}
+      width={1600}
+      height={678}
       decoding="async"
-      className={`ink-art block h-auto w-full select-none ${className}`}
+      fetchPriority="high"
+      className={`hero-art block h-auto w-full select-none ${className}`}
     />
   );
 }

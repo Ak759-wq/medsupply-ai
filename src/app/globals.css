@@ -1,43 +1,42 @@
 @import "tailwindcss";
 
 /*
- * "Heritage Grove" design system tokens.
- * Warm off-white paper, one deep indigo/teal-blue ink accent, muted status colours
- * (critical deep red, warning ochre, ok ink green). Every text pairing is WCAG AA on paper.
- * Fonts (next/font/google, OFL): Cormorant Garamond for the wordmark and headings,
- * Poppins for body and labels.
- * Legacy token names (cyan, blue) are kept so components stay stable; both now map to the ink accent.
+ * "Waterfall" design system tokens.
+ * Clean white page, white cards, a deep teal accent with green and sky-blue supports.
+ * Status colours stay distinct (critical red, warning amber-brown, ok green) and every text pairing is WCAG AA on white.
+ * Fonts (next/font/google, OFL): Instrument Serif for headlines, Inter for body and labels.
+ * Legacy token names (paper, cyan, blue) are kept so components stay stable.
  */
 @theme {
-  --color-ink: #1e2b34;
-  --color-paper: #eeece7;
-  --color-surface: #f6f5f1;
-  --color-accent: #1f4e6b;
-  --color-cyan: #1f4e6b;
-  --color-blue: #1f4e6b;
-  --color-red: #9b2c2c;
-  --color-ochre: #7a5200;
-  --color-green: #2f5d46;
-  --color-muted: #55606a;
-  --color-line: #cfcbc2;
-  --color-wash: #e4e1d9;
-  --color-red-wash: #f2e2de;
-  --color-ochre-wash: #f1e7d2;
-  --color-green-wash: #e0eae3;
-  --color-blue-wash: #dee6ea;
-  --color-cyan-wash: #dee6ea;
+  --color-ink: #16232b;
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-accent: #0d5c57;
+  --color-cyan: #0b6b74;
+  --color-blue: #0b5394;
+  --color-red: #b42318;
+  --color-ochre: #8a4b00;
+  --color-green: #1f6b3a;
+  --color-muted: #4f5b64;
+  --color-line: #dde5e8;
+  --color-wash: #eef6f5;
+  --color-red-wash: #fdecea;
+  --color-ochre-wash: #fdf1df;
+  --color-green-wash: #e6f4ea;
+  --color-blue-wash: #e6f0fa;
+  --color-cyan-wash: #e3f3f4;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-flux: var(--font-serif);
-  --font-display: var(--font-poppins), system-ui, sans-serif;
-  --font-sans: var(--font-poppins), system-ui, sans-serif;
-  --font-mono: var(--font-poppins), ui-monospace, monospace;
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, monospace;
 
   --breakpoint-tab: 810px;
   --breakpoint-desk: 1200px;
 
-  --radius-nudge: 4px;
-  --shadow-nudge: 0 1px 2px rgba(30, 43, 52, 0.05), 0 8px 24px -12px rgba(30, 43, 52, 0.12);
+  --radius-nudge: 16px;
+  --shadow-nudge: 0 1px 2px rgba(22, 35, 43, 0.04), 0 12px 32px -16px rgba(13, 92, 87, 0.18);
 }
 
 html {
@@ -61,9 +60,9 @@ body {
   .t-md,
   .t-sm {
     font-family: var(--font-serif);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.08;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
     color: var(--color-ink);
     overflow-wrap: anywhere;
   }
@@ -79,7 +78,6 @@ body {
   }
   .t-sm {
     font-size: 30px;
-    font-weight: 600;
   }
   /* Section label / kicker: uppercase, letter-spaced, accent ink. */
   .t-title {
@@ -126,10 +124,44 @@ body {
     }
   }
 
-  .ink-art {
-    mix-blend-mode: multiply;
+  /* Hero headline accent: sky-blue gradient using dark blues so every stop is AA on white. */
+  .sky-text {
+    font-style: italic;
+    color: #0b5394;
+    background: linear-gradient(90deg, #0b4f8a 0%, #1565a8 55%, #0b6b8f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.08em;
+  }
+  @media (forced-colors: active) {
+    .sky-text {
+      -webkit-text-fill-color: currentColor;
+      background: none;
+    }
+  }
+  .hero-art {
     pointer-events: none;
     user-select: none;
+  }
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: #16232b;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 16px;
+    box-shadow:
+      0 10px 24px -10px rgba(22, 35, 43, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transition: background-color 0.25s ease;
+  }
+  .btn-pill:hover {
+    background: #0d5c57;
   }
 
   /* ---------- Layout ---------- */
@@ -185,7 +217,7 @@ body {
     border: 1.5px solid var(--color-accent);
   }
   .btn-primary:hover {
-    background: #163a50;
+    background: #08433f;
   }
   .btn-secondary {
     background: transparent;

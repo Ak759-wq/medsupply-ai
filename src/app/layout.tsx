@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Poppins } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { AppStateProvider } from "@/components/state/AppState";
 import "./globals.css";
 
-// Heritage Grove type: an elegant serif for the wordmark and headings, a geometric sans for body.
-const serif = Cormorant_Garamond({
+// "Waterfall" type: an editorial serif (with italic) for headlines, a clean sans for body.
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-cormorant",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
-const sans = Poppins({
+const sans = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-poppins",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#EEECE7", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Reading headers makes every page dynamic so the per-request CSP nonce is applied.

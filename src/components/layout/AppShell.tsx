@@ -7,7 +7,7 @@ import { useState, type ReactNode } from "react";
 import { useApp } from "@/components/state/AppState";
 import { formatDate } from "@/lib/engine/util";
 import { DEFAULT_SCENARIO } from "@/lib/engine/analyze";
-import { Emblem, InkLandscape } from "@/components/brand/Emblem";
+import { Emblem } from "@/components/brand/Emblem";
 import { NAV } from "./nav";
 import { PersonaSwitch } from "./PersonaSwitch";
 
@@ -32,101 +32,121 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <header className="page-x border-b border-line bg-paper">
-        <div className="flex flex-wrap items-center justify-between gap-4 py-4">
+        <div className="flex items-center justify-between gap-4 py-4">
           <Link
             href="/"
-            className="flex items-center gap-3 text-accent no-underline"
+            className="flex shrink-0 items-center gap-2 text-accent no-underline"
             aria-label="MedSupply AI home"
           >
-            <Emblem size={48} />
-            <span className="flex flex-col">
-              <span className="font-[family-name:var(--font-serif)] text-[34px] font-medium leading-none tracking-[0.01em] text-accent">
-                MedSupply AI
-              </span>
-              <span className="mt-1 text-[13px] font-medium uppercase tracking-[0.2em] text-muted">
-                Predict · Plan · Prevent
-              </span>
+            <Emblem size={36} />
+            <span className="font-[family-name:var(--font-serif)] text-[30px] leading-none text-ink">
+              MedSupply AI
             </span>
           </Link>
-          <div className="flex flex-wrap items-end gap-4">
-            <PersonaSwitch />
+          <nav id="primary-nav" aria-label="Primary" className="hidden desk:block">
+            <ul className="flex flex-wrap items-center justify-center gap-1">
+              {NAV.map((item) => {
+                const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`inline-flex min-h-12 items-center rounded-full px-3 text-base transition-colors duration-200 ${
+                        active ? "font-medium text-accent" : "text-muted hover:text-ink"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              className="hidden min-h-12 items-center rounded-xl border border-line bg-white px-5 font-medium text-ink shadow-[0_1px_2px_rgba(22,35,43,0.06)] hover:border-accent tab:inline-flex"
+              aria-haspopup="dialog"
+              onClick={() => setAssistantOpen(true)}
+            >
+              Ask MedSupply
+            </button>
             <button
               type="button"
               className="btn-secondary desk:hidden"
               aria-expanded={menuOpen}
-              aria-controls="primary-nav"
+              aria-controls="mobile-nav"
               onClick={() => setMenuOpen((o) => !o)}
             >
               {menuOpen ? "Close menu" : "Menu"}
             </button>
           </div>
         </div>
-        <nav
-          id="primary-nav"
-          aria-label="Primary"
-          className={`${menuOpen ? "block" : "hidden"} pb-4 desk:block`}
-        >
-          <ul className="flex flex-col gap-1 desk:flex-row desk:flex-wrap desk:gap-4">
-            {NAV.map((item) => {
-              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setMenuOpen(false)}
-                    className={`inline-flex min-h-12 items-center border-b-2 px-3 text-[15px] font-medium uppercase tracking-[0.12em] transition-colors duration-200 ${
-                      active
-                        ? "border-accent text-accent"
-                        : "border-transparent text-ink hover:border-line hover:text-accent"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        {menuOpen ? (
+          <nav id="mobile-nav" aria-label="Primary mobile" className="pb-4 desk:hidden">
+            <ul className="flex flex-col gap-1">
+              {NAV.map((item) => {
+                const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      className={`inline-flex min-h-12 items-center px-3 text-base ${
+                        active ? "font-medium text-accent" : "text-ink"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        ) : null}
       </header>
 
-      <div className="page-x border-b border-line bg-surface py-2 text-base" role="status">
-        <span className="font-medium">
-          {importedName ? `Imported stock (${importedName})` : dataset.name}
-        </span>
-        <span className="text-muted">
-          {" "}
-          · data as of {formatDate(dataset.asOfDate)} · simulated, not for clinical use
-        </span>
-        {persona.role === "pharmacist" ? (
-          <span className="text-muted"> · viewing {facility(persona.facilityId)?.name}</span>
-        ) : null}
-        {whatIf ? (
-          <span className="ml-2 inline-flex flex-wrap items-center gap-2">
-            <strong className="text-blue">What-if scenario active</strong>
-            <button type="button" className="underline underline-offset-4" onClick={resetScenario}>
-              Reset to baseline
-            </button>
+      <div className="page-x flex flex-wrap items-end justify-between gap-4 border-b border-line bg-wash py-2 text-base">
+        <p role="status">
+          <span className="font-medium">
+            {importedName ? `Imported stock (${importedName})` : dataset.name}
           </span>
-        ) : null}
+          <span className="text-muted">
+            {" "}
+            · data as of {formatDate(dataset.asOfDate)} · simulated, not for clinical use
+          </span>
+          {persona.role === "pharmacist" ? (
+            <span className="text-muted"> · viewing {facility(persona.facilityId)?.name}</span>
+          ) : null}
+          {whatIf ? (
+            <span className="ml-2 inline-flex flex-wrap items-center gap-2">
+              <strong className="text-blue">What-if scenario active</strong>
+              <button type="button" className="underline underline-offset-4" onClick={resetScenario}>
+                Reset to baseline
+              </button>
+            </span>
+          ) : null}
+        </p>
+        <PersonaSwitch />
       </div>
 
       <main id="main" tabIndex={-1} className="page-x min-h-[60vh] pb-32 outline-none">
         {children}
       </main>
 
-      <footer className="relative mt-8 overflow-hidden border-t border-line text-base text-muted">
-        <div className="page-x relative z-10 py-10">
+      <footer className="mt-8 border-t border-line text-base text-muted">
+        <div className="page-x py-10">
           <div className="flex items-center gap-3 text-accent">
             <Emblem size={36} />
-            <span className="font-[family-name:var(--font-serif)] text-[26px] font-medium">MedSupply AI</span>
+            <span className="font-[family-name:var(--font-serif)] text-[28px] text-ink">MedSupply AI</span>
           </div>
           <p className="mt-4 max-w-[70ch]">
             Prototype for PromptWars × TCU. All facilities, stock and consumption are simulated. Transfers and
             orders are proposals for authorised personnel; nothing is dispatched.
           </p>
         </div>
-        <InkLandscape className="opacity-80" />
       </footer>
 
       {!assistantOpen ? (

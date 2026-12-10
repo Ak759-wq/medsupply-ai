@@ -6,7 +6,7 @@ import { useApp } from "@/components/state/AppState";
 import { Kpi } from "@/components/ui/Kpi";
 import { Section } from "@/components/ui/PageHeader";
 import { RiskBadge } from "@/components/ui/Status";
-import { InkLandscape } from "@/components/brand/Emblem";
+import { HeroArt } from "@/components/brand/Emblem";
 import { CoreFeatures } from "./CoreFeatures";
 import { ProblemExample } from "./ProblemExample";
 import { formatDate, formatInr, formatInt } from "@/lib/engine/util";
@@ -20,28 +20,31 @@ export function OverviewView() {
 
   return (
     <>
-      <section aria-labelledby="hero" className="relative flex flex-col gap-6 pt-10 tab:pt-16">
-        <p className="t-title text-accent">
+      <section
+        aria-labelledby="hero"
+        className="flex flex-col items-center gap-6 pt-14 text-center tab:pt-20"
+      >
+        <p className="t-label text-accent">
           Last-mile medicine supply, {persona.role === "district" ? "district view" : "your facility"}
         </p>
-        <h1 id="hero" className="t-display">
-          Stockouts, <em className="text-accent">before</em> they happen.
+        <h1 id="hero" className="t-display max-w-[16ch] desk:text-[96px]">
+          Prevent stockouts <em className="sky-text">before they happen.</em>
         </h1>
-        <p className="max-w-[62ch] text-lg">
+        <p className="max-w-[58ch] text-lg text-muted">
           MedSupply forecasts every medicine at every facility, predicts the day it runs out, finds stock that
           will expire unused elsewhere and proposes transfers and orders — each with the reasoning a supply
           officer can check.
         </p>
-        <div className="relative z-10 flex flex-wrap gap-4">
-          <Link href="/stockouts" className="btn-primary">
+        <div className="flex flex-col items-center gap-3">
+          <Link href="/stockouts" className="btn-pill">
             Review stockout risks
           </Link>
-          <Link href="/transfers" className="btn-secondary">
+          <Link href="/transfers" className="text-base text-accent underline underline-offset-4">
             {pending} transfer{pending === 1 ? "" : "s"} awaiting decision
           </Link>
         </div>
-        <div className="-mx-4 mt-4 tab:-mx-12 desk:-mx-[100px]">
-          <InkLandscape />
+        <div className="-mx-4 mt-2 w-[calc(100%+32px)] tab:-mx-12 tab:w-[calc(100%+96px)] desk:-mx-[100px] desk:w-[calc(100%+200px)]">
+          <HeroArt />
         </div>
       </section>
 
