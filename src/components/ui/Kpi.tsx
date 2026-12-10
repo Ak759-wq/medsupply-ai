@@ -14,7 +14,7 @@ export function Kpi({
     <div className="card flex flex-col gap-2 p-4 tab:p-6">
       <dt className="t-label text-muted">{label}</dt>
       <dd className={`t-sm ${color}`}>
-        <span className="font-mono font-medium tracking-tight">{value}</span>
+        <span className="tabular-nums">{value}</span>
       </dd>
       {hint ? <dd className="text-base text-muted">{hint}</dd> : null}
     </div>

@@ -6,6 +6,9 @@ import { useApp } from "@/components/state/AppState";
 import { Kpi } from "@/components/ui/Kpi";
 import { Section } from "@/components/ui/PageHeader";
 import { RiskBadge } from "@/components/ui/Status";
+import { InkLandscape } from "@/components/brand/Emblem";
+import { CoreFeatures } from "./CoreFeatures";
+import { ProblemExample } from "./ProblemExample";
 import { formatDate, formatInr, formatInt } from "@/lib/engine/util";
 
 export function OverviewView() {
@@ -17,25 +20,28 @@ export function OverviewView() {
 
   return (
     <>
-      <section aria-labelledby="hero" className="flex flex-col gap-6 pb-8 pt-10 tab:pt-16">
-        <p className="t-title text-blue">
+      <section aria-labelledby="hero" className="relative flex flex-col gap-6 pt-10 tab:pt-16">
+        <p className="t-title text-accent">
           Last-mile medicine supply, {persona.role === "district" ? "district view" : "your facility"}
         </p>
         <h1 id="hero" className="t-display">
-          Stockouts, <span className="text-blue">before</span> they happen.
+          Stockouts, <em className="text-accent">before</em> they happen.
         </h1>
         <p className="max-w-[62ch] text-lg">
           MedSupply forecasts every medicine at every facility, predicts the day it runs out, finds stock that
           will expire unused elsewhere and proposes transfers and orders — each with the reasoning a supply
           officer can check.
         </p>
-        <div className="flex flex-wrap gap-4">
+        <div className="relative z-10 flex flex-wrap gap-4">
           <Link href="/stockouts" className="btn-primary">
             Review stockout risks
           </Link>
           <Link href="/transfers" className="btn-secondary">
             {pending} transfer{pending === 1 ? "" : "s"} awaiting decision
           </Link>
+        </div>
+        <div className="-mx-4 -mt-6 tab:-mx-12 tab:-mt-24 desk:-mx-[100px] desk:-mt-44">
+          <InkLandscape />
         </div>
       </section>
 
@@ -74,6 +80,8 @@ export function OverviewView() {
           />
         </dl>
       </section>
+
+      <CoreFeatures />
 
       <div className="grid grid-cols-1 gap-8 desk:grid-cols-[3fr_2fr]">
         <Section title="Today's decisions" id="decisions">
@@ -138,6 +146,7 @@ export function OverviewView() {
           </div>
         </Section>
       </div>
+      <ProblemExample />
     </>
   );
 }

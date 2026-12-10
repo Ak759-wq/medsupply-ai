@@ -93,27 +93,27 @@ export default function ForecastChart({ item, history, historyStart, asOfDate, t
           <desc id={descId}>{summary}</desc>
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={PAD.l} x2={width - PAD.r} y1={y(t)} y2={y(t)} stroke="#DCDEDF" />
+              <line x1={PAD.l} x2={width - PAD.r} y1={y(t)} y2={y(t)} stroke="#CFCBC2" />
               <text
                 x={PAD.l - 6}
                 y={y(t) + 5}
                 textAnchor="end"
                 fontSize="14"
-                fill="#4A4D4F"
+                fill="#55606A"
                 fontFamily="var(--font-dm-mono)"
               >
                 {t}
               </text>
             </g>
           ))}
-          <path d={band} fill="#0443B5" opacity="0.12" />
-          <path d={histPath} fill="none" stroke="#111212" strokeWidth="2" />
-          <path d={fcPath} fill="none" stroke="#0443B5" strokeWidth="2.5" strokeDasharray="6 4" />
-          <line x1={x(off)} x2={x(off)} y1={PAD.t} y2={H - PAD.b} stroke="#111212" strokeDasharray="2 3" />
-          <text x={x(off) + 4} y={H - 12} fontSize="14" fill="#111212">
+          <path d={band} fill="#1F4E6B" opacity="0.12" />
+          <path d={histPath} fill="none" stroke="#1E2B34" strokeWidth="2" />
+          <path d={fcPath} fill="none" stroke="#1F4E6B" strokeWidth="2.5" strokeDasharray="6 4" />
+          <line x1={x(off)} x2={x(off)} y1={PAD.t} y2={H - PAD.b} stroke="#1E2B34" strokeDasharray="2 3" />
+          <text x={x(off) + 4} y={H - 12} fontSize="14" fill="#1E2B34">
             Today
           </text>
-          <text x={PAD.l} y={H - 12} fontSize="14" fill="#4A4D4F">
+          <text x={PAD.l} y={H - 12} fontSize="14" fill="#55606A">
             {formatDate(histStart)}
           </text>
           {so !== null ? (
@@ -123,7 +123,7 @@ export default function ForecastChart({ item, history, historyStart, asOfDate, t
                 x2={x(off + so)}
                 y1={PAD.t}
                 y2={H - PAD.b}
-                stroke="#BD0000"
+                stroke="#9B2C2C"
                 strokeWidth="2.5"
               />
               <text
@@ -131,7 +131,7 @@ export default function ForecastChart({ item, history, historyStart, asOfDate, t
                 y={PAD.t + 14}
                 fontSize="14"
                 fontWeight="600"
-                fill="#BD0000"
+                fill="#9B2C2C"
               >
                 ✕ Stockout {formatDate(addDays(asOfDate, so))}
               </text>
@@ -142,13 +142,13 @@ export default function ForecastChart({ item, history, historyStart, asOfDate, t
       <figcaption className="flex flex-wrap gap-4 text-base">
         <span className="inline-flex items-center gap-2">
           <svg width="24" height="8" aria-hidden="true">
-            <line x1="0" x2="24" y1="4" y2="4" stroke="#111212" strokeWidth="2" />
+            <line x1="0" x2="24" y1="4" y2="4" stroke="#1E2B34" strokeWidth="2" />
           </svg>
           Actual use
         </span>
         <span className="inline-flex items-center gap-2">
           <svg width="24" height="8" aria-hidden="true">
-            <line x1="0" x2="24" y1="4" y2="4" stroke="#0443B5" strokeWidth="2.5" strokeDasharray="6 4" />
+            <line x1="0" x2="24" y1="4" y2="4" stroke="#1F4E6B" strokeWidth="2.5" strokeDasharray="6 4" />
           </svg>
           Forecast (Holt + weekday)
         </span>
@@ -158,7 +158,7 @@ export default function ForecastChart({ item, history, historyStart, asOfDate, t
         </span>
         <span className="inline-flex items-center gap-2 text-red">
           <svg width="8" height="16" aria-hidden="true">
-            <line x1="4" x2="4" y1="0" y2="16" stroke="#BD0000" strokeWidth="2.5" />
+            <line x1="4" x2="4" y1="0" y2="16" stroke="#9B2C2C" strokeWidth="2.5" />
           </svg>
           Predicted stockout
         </span>

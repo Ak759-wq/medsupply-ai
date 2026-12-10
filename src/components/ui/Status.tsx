@@ -1,10 +1,12 @@
 import type { RiskLevel } from "@/lib/engine/inventory";
 import type { ProcurementUrgency } from "@/lib/engine/procurement";
 
-type Tone = "red" | "blue" | "ink" | "muted";
+type Tone = "red" | "ochre" | "green" | "blue" | "ink" | "muted";
 
 const TONE: Record<Tone, string> = {
   red: "text-red bg-red-wash border-red",
+  ochre: "text-ochre bg-ochre-wash border-ochre",
+  green: "text-green bg-green-wash border-green",
   blue: "text-blue bg-blue-wash border-blue",
   ink: "text-ink bg-paper border-ink",
   muted: "text-muted bg-wash border-line",
@@ -31,14 +33,14 @@ export function StatusIcon({
       return (
         <svg {...common}>
           <path d="M5 1h6l4 4v6l-4 4H5l-4-4V5z" fill="currentColor" />
-          <path d="M8 4v5M8 11v1.5" stroke="#fff" strokeWidth="2" />
+          <path d="M8 4v5M8 11v1.5" stroke="#F6F5F1" strokeWidth="2" />
         </svg>
       );
     case "triangle":
       return (
         <svg {...common}>
           <path d="M8 1l7 14H1z" fill="currentColor" />
-          <path d="M8 6v4M8 11.5V13" stroke="#fff" strokeWidth="1.8" />
+          <path d="M8 6v4M8 11.5V13" stroke="#F6F5F1" strokeWidth="1.8" />
         </svg>
       );
     case "circle":
@@ -75,7 +77,7 @@ export function Pill({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[10px] border px-2 py-0.5 text-base font-medium ${TONE[tone]}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-2 py-0.5 text-base font-medium ${TONE[tone]}`}
     >
       <StatusIcon shape={icon} />
       {children}
@@ -88,9 +90,9 @@ const RISK: Record<
   { tone: Tone; icon: Parameters<typeof StatusIcon>[0]["shape"]; label: string }
 > = {
   critical: { tone: "red", icon: "octagon", label: "Critical" },
-  high: { tone: "red", icon: "triangle", label: "High" },
+  high: { tone: "ochre", icon: "triangle", label: "High" },
   medium: { tone: "blue", icon: "circle", label: "Medium" },
-  low: { tone: "muted", icon: "check", label: "Low" },
+  low: { tone: "green", icon: "check", label: "Low" },
 };
 
 export function RiskBadge({ risk }: { risk: RiskLevel }) {
@@ -107,9 +109,9 @@ const URGENCY: Record<
   { tone: Tone; icon: Parameters<typeof StatusIcon>[0]["shape"]; label: string }
 > = {
   emergency: { tone: "red", icon: "octagon", label: "Emergency indent" },
-  "order-now": { tone: "red", icon: "triangle", label: "Order now" },
+  "order-now": { tone: "ochre", icon: "triangle", label: "Order now" },
   planned: { tone: "blue", icon: "clock", label: "Planned" },
-  none: { tone: "muted", icon: "check", label: "Covered" },
+  none: { tone: "green", icon: "check", label: "Covered" },
 };
 
 export function UrgencyBadge({ urgency }: { urgency: ProcurementUrgency }) {

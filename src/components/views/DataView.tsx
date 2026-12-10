@@ -70,7 +70,7 @@ export function DataView() {
               <input
                 type="radio"
                 name="dataset"
-                className="h-6 w-6 accent-[#0443B5]"
+                className="h-6 w-6 accent-[#1F4E6B]"
                 checked={datasetId === id}
                 onChange={() => setDatasetId(id as DatasetId)}
               />

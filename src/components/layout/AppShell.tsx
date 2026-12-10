@@ -7,6 +7,7 @@ import { useState, type ReactNode } from "react";
 import { useApp } from "@/components/state/AppState";
 import { formatDate } from "@/lib/engine/util";
 import { DEFAULT_SCENARIO } from "@/lib/engine/analyze";
+import { Emblem, InkLandscape } from "@/components/brand/Emblem";
 import { NAV } from "./nav";
 import { PersonaSwitch } from "./PersonaSwitch";
 
@@ -30,15 +31,21 @@ export function AppShell({ children }: { children: ReactNode }) {
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
-      <header className="page-x border-b-2 border-ink bg-paper">
+      <header className="page-x border-b border-line bg-paper">
         <div className="flex flex-wrap items-center justify-between gap-4 py-4">
-          <Link href="/" className="flex items-center gap-2 no-underline" aria-label="MedSupply AI home">
-            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-              <rect width="32" height="32" rx="6" fill="#111212" />
-              <path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#36C5F0" />
-            </svg>
-            <span className="font-[family-name:var(--font-flux)] text-[32px] uppercase leading-none tracking-tight">
-              MedSupply AI
+          <Link
+            href="/"
+            className="flex items-center gap-3 text-accent no-underline"
+            aria-label="MedSupply AI home"
+          >
+            <Emblem size={48} />
+            <span className="flex flex-col">
+              <span className="font-[family-name:var(--font-serif)] text-[34px] font-medium leading-none tracking-[0.01em] text-accent">
+                MedSupply AI
+              </span>
+              <span className="mt-1 text-[13px] font-medium uppercase tracking-[0.2em] text-muted">
+                Predict · Plan · Prevent
+              </span>
             </span>
           </Link>
           <div className="flex flex-wrap items-end gap-4">
@@ -59,7 +66,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           aria-label="Primary"
           className={`${menuOpen ? "block" : "hidden"} pb-4 desk:block`}
         >
-          <ul className="flex flex-col gap-1 desk:flex-row desk:flex-wrap desk:gap-2">
+          <ul className="flex flex-col gap-1 desk:flex-row desk:flex-wrap desk:gap-4">
             {NAV.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
@@ -68,8 +75,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={`t-label inline-flex min-h-12 items-center rounded-[10px] px-4 transition-colors duration-200 ${
-                      active ? "bg-ink text-paper" : "text-ink hover:bg-wash"
+                    className={`inline-flex min-h-12 items-center border-b-2 px-3 text-[15px] font-medium uppercase tracking-[0.12em] transition-colors duration-200 ${
+                      active
+                        ? "border-accent text-accent"
+                        : "border-transparent text-ink hover:border-line hover:text-accent"
                     }`}
                   >
                     {item.label}
@@ -81,7 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
       </header>
 
-      <div className="page-x border-b border-line bg-wash py-2 text-base" role="status">
+      <div className="page-x border-b border-line bg-surface py-2 text-base" role="status">
         <span className="font-medium">
           {importedName ? `Imported stock (${importedName})` : dataset.name}
         </span>
@@ -106,11 +115,18 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="page-x border-t-2 border-ink py-8 text-base text-muted">
-        <p>
-          MedSupply AI — prototype for PromptWars × TCU. All facilities, stock and consumption are simulated.
-          Transfers and orders are proposals for authorised personnel; nothing is dispatched.
-        </p>
+      <footer className="relative mt-8 overflow-hidden border-t border-line text-base text-muted">
+        <div className="page-x relative z-10 py-10">
+          <div className="flex items-center gap-3 text-accent">
+            <Emblem size={36} />
+            <span className="font-[family-name:var(--font-serif)] text-[26px] font-medium">MedSupply AI</span>
+          </div>
+          <p className="mt-4 max-w-[70ch]">
+            Prototype for PromptWars × TCU. All facilities, stock and consumption are simulated. Transfers and
+            orders are proposals for authorised personnel; nothing is dispatched.
+          </p>
+        </div>
+        <InkLandscape className="-mt-16 opacity-80 tab:-mt-40" />
       </footer>
 
       {!assistantOpen ? (

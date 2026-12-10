@@ -49,7 +49,7 @@ export function FacilitiesView() {
   const py = (lat: number) => 50 + (1 - (lat - minLat) / Math.max(1e-6, maxLat - minLat)) * (H - 110);
   const pos = new Map(dataset.facilities.map((f) => [f.id, { x: px(f.lng), y: py(f.lat) }]));
   const color = (r: RiskLevel) =>
-    r === "critical" || r === "high" ? "#BD0000" : r === "medium" ? "#0443B5" : "#111212";
+    r === "critical" ? "#9B2C2C" : r === "high" ? "#7A5200" : r === "medium" ? "#1F4E6B" : "#2F5D46";
   const desc = stats
     .map(
       (s) =>
@@ -89,7 +89,7 @@ export function FacilitiesView() {
                   markerHeight="7"
                   orient="auto-start-reverse"
                 >
-                  <path d="M0 0L10 5L0 10z" fill="#0443B5" />
+                  <path d="M0 0L10 5L0 10z" fill="#1F4E6B" />
                 </marker>
               </defs>
               {view.transfers.map((t) => {
@@ -103,7 +103,7 @@ export function FacilitiesView() {
                     y1={a.y}
                     x2={b.x}
                     y2={b.y}
-                    stroke="#0443B5"
+                    stroke="#1F4E6B"
                     strokeWidth="2"
                     strokeDasharray="5 4"
                     markerEnd="url(#arrow)"
@@ -116,15 +116,15 @@ export function FacilitiesView() {
                 const r = s.f.type === "DH" ? 16 : s.f.type === "CHC" ? 12 : 9;
                 return (
                   <g key={s.f.id}>
-                    <circle cx={p.x} cy={p.y} r={r} fill={color(s.worst)} stroke="#fff" strokeWidth="3" />
+                    <circle cx={p.x} cy={p.y} r={r} fill={color(s.worst)} stroke="#EEECE7" strokeWidth="3" />
                     {!s.f.coldChain ? (
                       <path
                         d={`M${p.x - r} ${p.y - r}L${p.x + r} ${p.y + r}`}
-                        stroke="#fff"
+                        stroke="#EEECE7"
                         strokeWidth="3"
                       />
                     ) : null}
-                    <text x={p.x + r + 6} y={p.y - 2} fontSize="16" fontWeight="600" fill="#111212">
+                    <text x={p.x + r + 6} y={p.y - 2} fontSize="16" fontWeight="600" fill="#1E2B34">
                       {s.f.name.replace("District Hospital", "DH")}
                     </text>
                     <text x={p.x + r + 6} y={p.y + 16} fontSize="14" fill={color(s.worst)}>

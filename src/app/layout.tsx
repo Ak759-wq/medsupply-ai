@@ -1,22 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, DM_Mono, Inter, Just_Me_Again_Down_Here } from "next/font/google";
+import { Cormorant_Garamond, Poppins } from "next/font/google";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { AppStateProvider } from "@/components/state/AppState";
 import "./globals.css";
 
-// Flux Variable stand-in: Anton is a free (OFL) heavy condensed display face on Google Fonts.
-const flux = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
-// "Inter Display" = Inter with its optical-size axis, rendered at opsz 32 for headings/labels.
-const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter", display: "swap" });
-const hand = Just_Me_Again_Down_Here({
+// Heritage Grove type: an elegant serif for the wordmark and headings, a geometric sans for body.
+const serif = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-hand-raw",
+  weight: ["500", "600"],
+  variable: "--font-cormorant",
   display: "swap",
 });
-const mono = DM_Mono({ subsets: ["latin"], weight: "500", variable: "--font-dm-mono", display: "swap" });
+const sans = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -28,13 +30,13 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#EEECE7", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Reading headers makes every page dynamic so the per-request CSP nonce is applied.
   await headers();
   return (
-    <html lang="en-IN" className={`${flux.variable} ${inter.variable} ${hand.variable} ${mono.variable}`}>
+    <html lang="en-IN" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <AppStateProvider>
           <AppShell>{children}</AppShell>

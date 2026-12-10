@@ -104,7 +104,7 @@ At constant use (X: A 1.25/day, B 2/day), **Facility A runs out of X on day 4 (c
 | **Gemini API** (Google AI) | `POST /v1beta/models/{model}:generateContent` from the server only. The key goes in the `x-goog-api-key` header, never in the URL or the client. Requests use **structured output** (`responseMimeType: application/json` + `responseSchema`) and are zod-validated. Each call has a 12 s timeout and a 10-minute result cache. The model is `GEMINI_MODEL` (default `gemini-2.5-flash-lite`), with **automatic fallback to `gemini-flash-latest` on HTTP 404**. |
 | **Google Cloud Run**       | Production target. The `Dockerfile` builds a small standalone Node 22 Alpine image that runs as a non-root user and listens on `$PORT` (8080), with a `/api/health` probe.                                                                                                                                                                                                                                                                                       |
 | **Google Cloud Build**     | `cloudbuild.yaml` builds, pushes to Artifact Registry and deploys. `gcloud run deploy --source .` also uses Cloud Build behind the scenes, with `.gcloudignore` keeping uploads small.                                                                                                                                                                                                                                                                           |
-| **Google Fonts**           | Anton, Inter (with optical-size axis), Just Me Again Down Here and DM Mono, all self-hosted at build time via `next/font/google`, so there are no runtime font requests and the CSP stays `font-src 'self'`.                                                                                                                                                                                                                                                     |
+| **Google Fonts**           | Cormorant Garamond and Poppins, both self-hosted at build time via `next/font/google`, so there are no runtime font requests and the CSP stays `font-src 'self'`.                                                                                                                                                                                                                                                                                                |
 | **Secret Manager** (opt.)  | Recommended for `GEMINI_API_KEY` on Cloud Run (`--set-secrets`).                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 ### AI safety and grounding
@@ -179,7 +179,7 @@ npm run lint && npm run typecheck && npm run format:check
 - **Status never relies on colour alone.** Risk badges combine a shape icon with text (octagon = critical, triangle = high, half-circle = medium, check = low). Changes show ▲/▼ with screen-reader text.
 - Charts are `role="img"` with `<title>` and `<desc>` summaries, plus a "Show chart data as a table" alternative. The map has a list alternative.
 - The assistant is a labelled dialog with an `aria-live` log. Esc closes it and focus returns to the launcher. The reject dialog uses native `<dialog>` (focus trap, Esc).
-- Colours meet WCAG AA: charcoal on white is 18.8:1, dark red #BD0000 on white 6.6:1, dark blue #0443B5 on white 8.5:1, muted #4A4D4F on white 8.5:1. **Cyan #36C5F0 is used only behind charcoal text** (9.3:1) and never for text.
+- Colours meet WCAG AA on the paper background `#EEECE7`: ink-slate 12.3:1, indigo ink `#1F4E6B` 7.5:1 (and paper-on-ink buttons 7.5:1), deep red `#9B2C2C` 6.4:1, ochre `#7A5200` 5.9:1, ink green `#2F5D46` 6.4:1, muted `#55606A` 5.4:1.
 - `prefers-reduced-motion` is respected, and transitions are ≤ 0.25 s.
 
 ## 8. Security
@@ -198,18 +198,13 @@ npm run lint && npm run typecheck && npm run format:check
 - The forecast chart and assistant are **lazy-loaded** with `next/dynamic`. The seeded dataset is generated from a PRNG instead of shipping data files.
 - Runtime dependencies: `next`, `react`, `react-dom`, `zod`, `server-only`. No chart or UI libraries.
 
-## 10. Design system ("Nudge") adherence
+## 10. Design system: "Heritage Grove"
 
-- White surface, charcoal `#111212` text, **vivid cyan `#36C5F0` only on primary actions** (square 0 px radius, 48 px tall, 16 px padding, charcoal label). Dark blue `#0443B5` is used for info and medium risk, and dark red `#BD0000` for critical/high risk.
-- Type scale: headline-display 150 px / headline-lg 120 px (uppercase, −0.025em) on desktop, 80 / 56 px on mobile. Inter Display headline-md 68 px and headline-sm 40 px (500, −0.03em). Handwritten title-lg in _Just Me Again Down Here_ 32 px. label-md Inter Display 16 px / 500. DM Mono 16 px / 500 for numbers.
-- 10 px radius, the specified three-layer shadow, 8/16/24 spacing, 100 px desktop page margin (48 px tablet, 16 px mobile), breakpoints 810 and 1200 px.
-
-**Deviations (documented on purpose):**
-
-1. **Body text is 16 px minimum** (the design system says 12 px) because Accessibility is scored. Small text hurts low-vision users and fails mobile legibility.
-2. **Flux Variable → Anton.** We couldn't verify a free, licensed web distribution of the exact "Flux Variable" face used by the template. An OFL pixel font named Flux exists, but it covers only ~68 glyphs and its weight axis doesn't match. Anton (Google Fonts, OFL), a heavy condensed display face, stands in via the `--font-flux` CSS variable. Because Anton has a single weight, `font-weight: 1000` is declared with `font-synthesis: none` so the browser renders Anton's natural heavy cut instead of faux-bolding.
-3. **Display line-height 0.88 instead of 0.8.** Anton's taller caps collide between lines at 0.8.
-4. **headline-sm on mobile is 28 px** (the spec gives only the 40 px desktop size) so it stays readable at 390 px.
+- **Palette.** Warm off-white paper `#EEECE7` (cards `#F6F5F1`) with a single deep indigo/teal-blue ink accent `#1F4E6B` for wordmark, headings accents, links, primary buttons and focus rings. Body text is ink-slate `#1E2B34` (12.3:1 on paper).
+- **Muted status colours, all WCAG AA on paper:** critical deep red `#9B2C2C` (6.4:1), warning ochre `#7A5200` (5.9:1), ok ink green `#2F5D46` (6.4:1), muted text `#55606A` (5.4:1). Status never relies on colour alone: each badge also has a shape icon and a text label.
+- **Type** (self-hosted via `next/font/google`, OFL): **Cormorant Garamond** 500/600 for the wordmark and headings, **Poppins** 400/500/600 for body, labels and numbers (tabular figures). Section labels and kickers are uppercase and letter-spaced (0.16em). Body text is 16 px minimum.
+- **Ornament.** A line-art oval emblem with a medicinal sprig (inline SVG, also the favicon `public/icon.svg`), thin 1.3–1.4 px outline icons, and a Chinese ink-wash landscape (mountains, pines, lake, flying cranes) generated for this project and optimised to `public/ink-landscape.webp` (~70 KB). It sits under the overview hero and in the footer, blended with `mix-blend-mode: multiply`, and is decorative only (`alt=""`, `aria-hidden`).
+- **Layout.** Calm and minimal: generous whitespace, 4 px radius, hairline borders, a soft single shadow; 100 px desktop page margin (48 px tablet, 16 px mobile), breakpoints 810 and 1200 px. Visible focus rings and `prefers-reduced-motion` are kept.
 
 ## 11. Assumptions
 
